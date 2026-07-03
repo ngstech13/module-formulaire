@@ -1,0 +1,52 @@
+import {createContext, useRef, useState, useContext} from 'react'
+import './App.css';
+
+// je crée mon contexte 
+const ThemeContext = createContext();
+
+function App() {
+
+const [theme,setTheme] = useState("dark");
+
+// ajouter une fonction pour changer le thème 
+
+
+const inputRef = useRef();
+const displayNom =()=>{
+        alert(inputRef.current.value);
+  }
+  return (
+
+      <ThemeContext.Provider  value={theme}>
+            <div className="App">
+                  <input 
+                    type="text"
+                    ref={inputRef}
+                  />
+                <button onClick={displayNom}> cliquer </button>
+
+                <Page />
+            </div>
+      </ThemeContext.Provider>
+  );
+      
+}
+
+
+  function Page(){
+    return <Button />
+  }
+
+  function Button (){
+
+ const theme = useContext(ThemeContext);
+
+    return(
+      <button className={theme}> DARK COLOR  </button>
+     
+    )
+  }
+
+
+
+export default App;
